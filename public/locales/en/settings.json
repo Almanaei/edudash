@@ -1,0 +1,33 @@
+{
+  "title": "Settings",
+  "systemSettings": "System Settings",
+  "userSettings": "User Settings",
+  "academicYear": "Academic Year",
+  "defaultLanguage": "Default Language",
+  "notifications": "Notifications",
+  "language": "Language",
+  "languageDesc": "Choose your preferred language",
+  "theme": "Theme",
+  "themeDesc": "Choose your preferred theme",
+  "light": "Light",
+  "dark": "Dark",
+  "description": "Manage system settings and preferences",
+  "categories": {
+    "general": "General",
+    "locale": "Localization", 
+    "user": "User Settings",
+    "system": "System",
+    "appearance": "Appearance",
+    "notifications": "Notifications",
+    "security": "Security"
+  },
+  "saved": "Settings saved successfully",
+  "saveFailed": "Failed to save settings",
+  "loadError": "Failed to load settings",
+  "system": "System",
+  "currentValue": "Current Value",
+  "defaultValue": "Default Value",
+  "noSettingsInCategory": "No settings available in this category",
+  "noSettings": "No settings available",
+  "unsavedChanges": "You have unsaved changes"
+}

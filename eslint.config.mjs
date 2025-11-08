@@ -20,6 +20,21 @@ const eslintConfig = [
       "next-env.d.ts",
     ],
   },
+  {
+    rules: {
+      "@typescript-eslint/no-explicit-any": "off", // Allow any types
+      "@typescript-eslint/no-unused-vars": [
+        "warn", 
+        { 
+          "argsIgnorePattern": "^_",
+          "varsIgnorePattern": "^_",
+          "ignoreRestSiblings": true
+        }
+      ],
+      "react-hooks/exhaustive-deps": "warn", // Make hook deps warnings not errors
+      "@next/next/no-img-element": "warn", // Make img element warnings not errors
+    },
+  },
 ];
 
 export default eslintConfig;

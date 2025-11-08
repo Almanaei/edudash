@@ -1,0 +1,425 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id                String      @id @default(cuid())
+  email             String      @unique
+  name              String
+  avatar            String?
+  role              UserRole    @default(ADMIN)
+  languagePreference String     @default("en")
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  permissions       Permission[]
+  
+  // NextAuth fields
+  emailVerified     DateTime?
+  image             String?
+  accounts          Account[]
+  sessions          Session[]
+  
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+model Student {
+  id              String      @id @default(cuid())
+  studentId       String      @unique
+  name            String
+  nameAr          String?
+  email           String      @unique
+  phone           String?
+  dateOfBirth     DateTime?
+  enrollmentDate  DateTime    @default(now())
+  avatar          String?
+  address         String?
+  addressAr       String?
+  nationality     String?
+  nationalityAr   String?
+  guardianName    String?
+  guardianPhone   String?
+  guardianEmail   String?
+  feesStatus      FeesStatus  @default(PENDING)
+  isActive        Boolean     @default(true)
+  notes           String?
+  notesAr         String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  
+  // Relations
+  enrollments     Enrollment[]
+  payments        Payment[]
+  documents       Document[]
+  studentDocuments StudentDocument[]
+  invoices        Invoice[]
+  
+  @@map("students")
+}
+
+model Course {
+  id              String      @id @default(cuid())
+  courseCode      String      @unique
+  name            String
+  nameAr          String
+  description     String?
+  descriptionAr   String?
+  duration        Int         // in hours
+  fee             Float
+  maxStudents     Int         @default(30)
+  level           CourseLevel @default(BEGINNER)
+  startDate       DateTime?
+  endDate         DateTime?
+  schedule        Json?       // Day/time schedule
+  isActive        Boolean     @default(true)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  
+  // Relations
+  teacherId       String?
+  teacher         Teacher?    @relation(fields: [teacherId], references: [id])
+  enrollments     Enrollment[]
+  invoiceItems    InvoiceItem[]
+  
+  @@map("courses")
+}
+
+model Teacher {
+  id              String    @id @default(cuid())
+  employeeId      String    @unique
+  name            String
+  nameAr          String?
+  email           String    @unique
+  phone           String?
+  avatar          String?
+  specialization  String
+  specializationAr String?
+  qualification   String?
+  qualificationAr String?
+  experience      Int?      // years of experience
+  salary          Float?
+  hireDate        DateTime  @default(now())
+  address         String?
+  addressAr       String?
+  isActive        Boolean   @default(true)
+  notes           String?
+  notesAr         String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  // Relations
+  courses         Course[]
+  
+  @@map("teachers")
+}
+
+model Enrollment {
+  id              String           @id @default(cuid())
+  enrollmentDate  DateTime         @default(now())
+  status          EnrollmentStatus @default(ACTIVE)
+  grade           String?
+  completionDate  DateTime?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  
+  // Relations
+  studentId       String
+  student         Student          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  courseId        String
+  course          Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  
+  @@unique([studentId, courseId])
+  @@map("enrollments")
+}
+
+model Payment {
+  id              String        @id @default(cuid())
+  amount          Float
+  paymentDate     DateTime      @default(now())
+  paymentMethod   PaymentMethod @default(CASH)
+  status          PaymentStatus @default(PENDING)
+  description     String?
+  descriptionAr   String?
+  receiptNumber   String?       @unique
+  dueDate         DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  
+  // Relations
+  studentId       String
+  student         Student       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  invoiceId       String?
+  invoice         Invoice?      @relation(fields: [invoiceId], references: [id])
+  
+  @@map("payments")
+}
+
+model Invoice {
+  id              String        @id @default(cuid())
+  invoiceNumber   String        @unique
+  issueDate       DateTime      @default(now())
+  dueDate         DateTime
+  subtotal        Float
+  taxRate         Float         @default(0)
+  taxAmount       Float         @default(0)
+  discountAmount  Float         @default(0)
+  totalAmount     Float
+  status          InvoiceStatus @default(DRAFT)
+  notes           String?
+  notesAr         String?
+  termsConditions String?
+  termsConditionsAr String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  
+  // Relations
+  studentId       String
+  student         Student       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  items           InvoiceItem[]
+  payments        Payment[]
+  
+  @@map("invoices")
+}
+
+model InvoiceItem {
+  id              String    @id @default(cuid())
+  description     String
+  descriptionAr   String?
+  quantity        Int       @default(1)
+  unitPrice       Float
+  totalPrice      Float
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  // Relations
+  invoiceId       String
+  invoice         Invoice   @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  courseId        String?
+  course          Course?   @relation(fields: [courseId], references: [id])
+  
+  @@map("invoice_items")
+}
+
+model Document {
+  id              String       @id @default(cuid())
+  fileName        String
+  originalName    String
+  fileType        String
+  fileSize        Int
+  url             String
+  documentType    DocumentType @default(OTHER)
+  description     String?
+  descriptionAr   String?
+  uploadDate      DateTime     @default(now())
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  
+  // Relations
+  studentId       String
+  student         Student      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  
+  @@map("documents")
+}
+
+model StudentDocument {
+  id              String                 @id @default(cuid())
+  name            String
+  originalName    String
+  type            String
+  size            Int
+  url             String
+  category        StudentDocumentCategory @default(ACADEMIC)
+  description     String?
+  isPublic        Boolean                @default(false)
+  expiryDate      DateTime?
+  status          StudentDocumentStatus  @default(ACTIVE)
+  uploadedBy      String
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+  
+  // Relations
+  studentId       String
+  student         Student                @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  
+  @@map("student_documents")
+}
+
+model Permission {
+  id          String @id @default(cuid())
+  name        String @unique
+  description String?
+  
+  // Relations
+  users       User[]
+  
+  @@map("permissions")
+}
+
+model Setting {
+  id            String   @id @default(cuid())
+  key           String   @unique
+  value         String
+  valueAr       String?
+  description   String?
+  descriptionAr String?
+  category      String   @default("general")
+  isSystem      Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  @@map("settings")
+}
+
+model ActivityLog {
+  id          String     @id @default(cuid())
+  action      String
+  actionAr    String?
+  entityType  EntityType
+  entityId    String
+  description String?
+  descriptionAr String?
+  metadata    Json?
+  ipAddress   String?
+  userAgent   String?
+  createdAt   DateTime   @default(now())
+  
+  // Relations
+  userId      String?
+  userName    String?    // For cases where user might be deleted
+  
+  @@map("activity_logs")
+}
+
+// Enums
+enum UserRole {
+  SUPER_ADMIN
+  ADMIN
+  MODERATOR
+  STAFF
+}
+
+enum FeesStatus {
+  PAID
+  PENDING
+  OVERDUE
+  PARTIAL
+}
+
+enum CourseLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum EnrollmentStatus {
+  ACTIVE
+  COMPLETED
+  SUSPENDED
+  WITHDRAWN
+  TRANSFERRED
+}
+
+enum PaymentMethod {
+  CASH
+  BANK_TRANSFER
+  CREDIT_CARD
+  CHEQUE
+  ONLINE
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum InvoiceStatus {
+  DRAFT
+  SENT
+  VIEWED
+  PAID
+  OVERDUE
+  CANCELLED
+}
+
+enum DocumentType {
+  ID_COPY
+  PHOTO
+  CERTIFICATE
+  TRANSCRIPT
+  CONTRACT
+  MEDICAL
+  OTHER
+}
+
+enum EntityType {
+  STUDENT
+  COURSE
+  TEACHER
+  PAYMENT
+  ENROLLMENT
+  USER
+  SETTING
+}
+
+enum StudentDocumentCategory {
+  ACADEMIC
+  MEDICAL
+  ADMINISTRATIVE
+  PERSONAL
+  FINANCIAL
+}
+
+enum StudentDocumentStatus {
+  ACTIVE
+  ARCHIVED
+  EXPIRED
+  DELETED
+}

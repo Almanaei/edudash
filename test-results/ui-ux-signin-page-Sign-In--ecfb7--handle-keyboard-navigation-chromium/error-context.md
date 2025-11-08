@@ -1,0 +1,44 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e9]:
+    - generic [ref=e10]:
+      - generic [ref=e11]:
+        - img [ref=e15]
+        - heading "EduAdmin Pro" [level=1] [ref=e18]
+      - paragraph [ref=e19]: Advanced Educational Institute Management
+    - button "English" [ref=e21] [cursor=pointer]:
+      - img
+      - text: English
+    - main "Sign In" [ref=e22]:
+      - generic [ref=e24]:
+        - generic [ref=e25]: Sign In
+        - generic [ref=e26]: Enter your credentials to access the dashboard
+      - generic [ref=e27]:
+        - form "Sign In" [ref=e28]:
+          - generic [ref=e29]:
+            - generic [ref=e30]: Email
+            - generic [ref=e31]:
+              - img [ref=e33]
+              - textbox "Email" [ref=e36]: test@example.com
+              - img [ref=e38]
+          - generic [ref=e41]:
+            - generic [ref=e42]: Password
+            - generic [ref=e43]:
+              - img [ref=e45]
+              - textbox "Password" [active] [ref=e48]: password123
+              - button "Show password" [ref=e49] [cursor=pointer]:
+                - img [ref=e50] [cursor=pointer]
+              - generic [ref=e53]: Click to show or hide password
+          - button "Sign In" [ref=e54] [cursor=pointer]
+        - generic [ref=e55]:
+          - paragraph [ref=e58]: Demo Credentials
+          - generic [ref=e59]:
+            - paragraph [ref=e60]: "Email: admin@eduadmin.com"
+            - paragraph [ref=e61]: "Password: admin123"
+  - button "Open Next.js Dev Tools" [ref=e67] [cursor=pointer]:
+    - img [ref=e68] [cursor=pointer]
+  - alert [ref=e71]
+  - region "Notifications alt+T"
+```

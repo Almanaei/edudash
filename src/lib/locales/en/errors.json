@@ -1,0 +1,10 @@
+{
+  "loadingError": "Loading Error",
+  "networkError": "Network Error", 
+  "unexpectedError": "Unexpected Error",
+  "validationError": "Validation Error",
+  "serverError": "Server Error",
+  "notFound": "Not Found",
+  "unauthorized": "Unauthorized",
+  "forbidden": "Forbidden"
+}

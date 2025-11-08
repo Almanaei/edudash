@@ -1,0 +1,33 @@
+{
+  "title": "الإعدادات",
+  "systemSettings": "إعدادات النظام",
+  "userSettings": "إعدادات المستخدم",
+  "academicYear": "السنة الأكاديمية",
+  "defaultLanguage": "اللغة الافتراضية",
+  "notifications": "الإشعارات",
+  "language": "اللغة",
+  "languageDesc": "اختر لغتك المفضلة",
+  "theme": "المظهر",
+  "themeDesc": "اختر مظهرك المفضل",
+  "light": "فاتح",
+  "dark": "داكن",
+  "description": "إدارة إعدادات النظام والتفضيلات",
+  "categories": {
+    "general": "عام",
+    "locale": "التوطين",
+    "user": "إعدادات المستخدم",
+    "system": "النظام",
+    "appearance": "المظهر",
+    "notifications": "الإشعارات",
+    "security": "الأمان"
+  },
+  "saved": "تم حفظ الإعدادات بنجاح",
+  "saveFailed": "فشل في حفظ الإعدادات",
+  "loadError": "فشل في تحميل الإعدادات",
+  "system": "النظام",
+  "currentValue": "القيمة الحالية",
+  "defaultValue": "القيمة الافتراضية",
+  "noSettingsInCategory": "لا توجد إعدادات متاحة في هذه الفئة",
+  "noSettings": "لا توجد إعدادات متاحة",
+  "unsavedChanges": "لديك تغييرات غير محفوظة"
+}

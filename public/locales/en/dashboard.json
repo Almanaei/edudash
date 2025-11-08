@@ -1,0 +1,67 @@
+{
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome to your dashboard overview",
+    "totalStudents": "Total Students", 
+    "totalCourses": "Total Courses",
+    "totalTeachers": "Total Teachers",
+    "totalRevenue": "Total Revenue",
+    "active": "Active",
+    "available": "Available",
+    "thisMonth": "This month",
+    "fromLastMonth": "from last month",
+    "enrollmentTrends": "Enrollment Trends",
+    "enrollmentTrendsDescription": "Student enrollment over time",
+    "revenueTrends": "Revenue Trends", 
+    "revenueTrendsDescription": "Revenue growth over time",
+    "recentActivities": "Recent Activities",
+    "recentActivitiesDescription": "Latest activity in the system",
+    "quickActions": "Quick Actions",
+    "upcomingCourses": "Upcoming Courses",
+    "addStudent": "Add Student",
+    "addCourse": "Add Course", 
+    "addTeacher": "Add Teacher",
+    "viewReports": "View Reports",
+    "noActivities": "No recent activities",
+    "noActivitiesDescription": "No recent activities to display",
+    "noUpcomingCourses": "No upcoming courses",
+    "noUpcomingCoursesDescription": "No courses scheduled to start soon",
+    "enrollments": "Enrollments",
+    "revenue": "Revenue",
+    "dataRefreshed": "Data refreshed successfully",
+    "refreshError": "Failed to refresh data",
+    "navigateToStudents": "Opening student management",
+    "navigateToCourses": "Opening course management",
+    "navigateToTeachers": "Opening teacher management", 
+    "navigateToReports": "Opening reports",
+    "activities": {
+      "studentCreated": "Student created",
+      "courseCreated": "Course created",
+      "studentEnrolled": "Student enrolled"
+    }
+  },
+  "common": {
+    "month": "Month",
+    "quarter": "Quarter", 
+    "year": "Year",
+    "refresh": "Refresh",
+    "loading": "Loading...",
+    "students": "students",
+    "retry": "Retry",
+    "appName": "EduDash",
+    "expandSidebar": "Expand sidebar",
+    "collapseSidebar": "Collapse sidebar",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "theme": "Theme",
+    "profile": "Profile",
+    "settings": "Settings"
+  },
+  "errors": {
+    "loadingError": "Loading Error"
+  },
+  "auth": {
+    "signOut": "Sign Out"
+  }
+}

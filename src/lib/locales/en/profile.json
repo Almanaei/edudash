@@ -1,0 +1,72 @@
+{
+  "title": "User Profile",
+  "subtitle": "Manage your personal information and preferences",
+  "edit": "Edit Profile",
+  "save": "Save Changes",
+  "saving": "Saving...",
+  "tabs": {
+    "general": "General",
+    "preferences": "Preferences", 
+    "notifications": "Notifications",
+    "security": "Security"
+  },
+  "general": {
+    "title": "Personal Information",
+    "description": "Update your personal details and profile information.",
+    "name": "Full Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "location": "Location",
+    "bio": "Bio",
+    "role": "Role",
+    "joinDate": "Member Since",
+    "changeAvatar": "Change Avatar",
+    "uploadAvatar": "Upload Photo",
+    "removeAvatar": "Remove Photo",
+    "removeAvatarTitle": "Remove Profile Photo",
+    "removeAvatarConfirm": "Are you sure you want to remove your profile photo? This action cannot be undone.",
+    "avatarUpdated": "Avatar Updated",
+    "avatarUpdatedDesc": "Your profile photo has been updated successfully.",
+    "avatarRemoved": "Avatar Removed",
+    "avatarRemovedDesc": "Your profile photo has been removed.",
+    "notProvided": "Not provided",
+    "noBio": "No bio provided"
+  },
+  "preferences": {
+    "title": "Preferences",
+    "description": "Customize your application experience and privacy settings.",
+    "privacy": "Privacy Settings",
+    "profileVisible": "Public Profile",
+    "profileVisibleDesc": "Make your profile visible to other users",
+    "contactVisible": "Contact Information",
+    "contactVisibleDesc": "Show your contact information to other users"
+  },
+  "notifications": {
+    "title": "Notification Settings",
+    "description": "Control how you receive notifications from the platform.",
+    "email": "Email Notifications",
+    "emailDesc": "Receive notifications via email",
+    "push": "Push Notifications",
+    "pushDesc": "Receive push notifications in your browser",
+    "sms": "SMS Notifications",
+    "smsDesc": "Receive notifications via text message"
+  },
+  "security": {
+    "title": "Security & Privacy",
+    "description": "Manage your account security and privacy settings.",
+    "notice": "Security features are managed through your account settings. Contact administrator for assistance.",
+    "changePassword": "Change Password",
+    "changePasswordNotice": "Password Change",
+    "changePasswordDesc": "Contact your administrator to change your password.",
+    "twoFactor": "Two-Factor Authentication",
+    "twoFactorNotice": "Two-Factor Authentication",
+    "twoFactorDesc": "Contact your administrator to enable two-factor authentication.",
+    "sessions": "Manage Sessions",
+    "sessionsNotice": "Session Management",
+    "sessionsDesc": "Contact your administrator to manage active sessions."
+  },
+  "messages": {
+    "updateSuccess": "Profile updated successfully",
+    "updateError": "Failed to update profile"
+  }
+}

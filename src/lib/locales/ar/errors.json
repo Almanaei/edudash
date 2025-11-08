@@ -1,0 +1,10 @@
+{
+  "loadingError": "خطأ في التحميل",
+  "networkError": "خطأ في الشبكة",
+  "unexpectedError": "خطأ غير متوقع",
+  "validationError": "خطأ في التحقق",
+  "serverError": "خطأ في الخادم",
+  "notFound": "غير موجود",
+  "unauthorized": "غير مصرح",
+  "forbidden": "محظور"
+}
